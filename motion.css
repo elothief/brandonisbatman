@@ -1,0 +1,45 @@
+
+/* Figures share the stage's ground plane, while each transform belongs to one actor. */
+#art .actor { position:absolute; bottom:3%; height:76%; width:auto; max-width:none; transform-origin:50% 95%; filter:drop-shadow(.3cqw .35cqw .11cqw #08080aaa); }
+.actor.brace {left:39%;height:75%!important}
+.actor.lead {left:15%;height:74%!important}
+.actor.rear {left:67%;height:71%!important}
+.actor.crouch {left:43%;height:60%!important}
+.actor.stand {left:63%;height:81%!important}
+.actor.pursuer {left:6%;height:65%!important}
+.actor.runner {left:37%;height:67%!important}
+.action-entry .crouch {animation:entry 1.05s cubic-bezier(.23,.68,.35,1) both}
+.action-fight .brace {animation:rough 1.85s ease-in-out both}
+.action-fight .lead {animation:rushLeft 1.85s ease-out both}
+.action-fight .rear {animation:rushRight 1.85s ease-out both}
+.action-save .lead {animation:scatterL 1.2s .58s ease-out both}
+.action-save .rear {animation:scatterR 1.3s .58s ease-out both}
+.action-save .brace {transform:translate(-2cqw,0) rotate(-11deg)}
+#art .cat-hero {position:absolute;left:44%;top:41%;height:36%;width:auto;z-index:4;border:.22cqw solid #ece0c5;box-shadow:.65cqw .65cqw 0 #0a090a;transform:rotate(-6deg);animation:catDrop .86s cubic-bezier(.22,.78,.38,1.12) both}
+.action-chase .runner,.action-escape .runner {animation:jokerRun 2.6s cubic-bezier(.31,.06,.35,.98) both}
+.action-chase .pursuer,.action-escape .pursuer {animation:chase 2.7s .13s cubic-bezier(.3,.04,.3,.99) both}
+.action-track .pursuer {animation:athlete 1.6s ease-out both}
+.action-track .rear {animation:escapeGoon 1.5s ease-out both}
+.action-shield .crouch {animation:shield .7s ease-out both}
+.action-stop .stand {animation:flinch .65s ease-out both}
+.action-freed .cat-free {animation:free 1.9s ease-in-out both}
+.action-freed .cage-bars {animation:lift .8s ease-out both}
+@keyframes entry {0%{transform:translate(-32cqw,-43cqh) rotate(-42deg) scale(.65)}40%{transform:translate(-18cqw,-37cqh) rotate(-23deg) scale(.77)}85%{transform:translate(-1cqw,.9cqh) rotate(4deg)}100%{transform:translate(0,0) rotate(0)}}
+@keyframes rushLeft {0%{transform:translateX(-8cqw)}30%{transform:translateX(11cqw) rotate(9deg)}52%{transform:translateX(6cqw)}78%,100%{transform:translateX(10cqw) rotate(7deg)}}
+@keyframes rushRight {0%,18%{transform:translateX(8cqw)}49%{transform:translateX(-14cqw) rotate(-10deg)}69%{transform:translateX(-8cqw)}100%{transform:translateX(-12cqw)}}
+@keyframes rough {0%,20%{transform:translate(0,0)}33%{transform:translate(6cqw,-1cqh) rotate(16deg)}52%{transform:translate(-5cqw,1cqh) rotate(-18deg)}66%{transform:translate(1cqw,-1cqh) rotate(4deg)}84%,100%{transform:translate(-2cqw,0) rotate(-11deg)}}
+@keyframes scatterL {from{transform:translateX(10cqw)}to{transform:translate(-21cqw,3cqh) rotate(-26deg)}}
+@keyframes scatterR {from{transform:translateX(-12cqw)}to{transform:translate(22cqw,2cqh) rotate(24deg)}}
+@keyframes catDrop {0%{transform:translate(1cqw,-80cqh) rotate(9deg)}80%{transform:translate(0,2cqh) rotate(-8deg)}100%{transform:translate(0,0) rotate(-6deg)}}
+@keyframes jokerRun {0%{transform:translate(-29cqw,-8cqh) scale(.7)}36%{transform:translate(-4cqw,-6cqh) scale(.83)}70%{transform:translate(20cqw,-2cqh) scale(.95)}100%{transform:translate(41cqw,0) scale(1.06)}}
+@keyframes chase {0%{transform:translate(-15cqw,3cqh) scale(1.06)}34%{transform:translate(9cqw,0) scale(1)}65%{transform:translate(33cqw,-3cqh) scale(.92)}100%{transform:translate(55cqw,-5cqh) scale(.88)}}
+@keyframes athlete {from{transform:translateX(-12cqw) scale(.9)}to{transform:translateX(42cqw) scale(1)}}
+@keyframes escapeGoon {from{transform:translateX(-22cqw) scaleX(-1)}to{transform:translateX(10cqw) scaleX(-1)}}
+@keyframes shield {from{transform:translateX(-11cqw) rotate(-9deg)}to{transform:translateX(0)}}
+@keyframes flinch {35%{transform:translate(4cqw,-1cqh) rotate(13deg)}100%{transform:translateX(3cqw) rotate(5deg)}}
+@keyframes lift {to{transform:translateY(-103%)}}
+@keyframes free {55%{transform:translateX(0)}100%{transform:translateX(13cqw) rotate(4deg)}}
+@media(prefers-reduced-motion:reduce){
+ *,*::before,*::after{animation-duration:.001ms!important;animation-delay:0ms!important;animation-iteration-count:1!important;transition:none!important;scroll-behavior:auto!important}
+}
+
